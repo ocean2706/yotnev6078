@@ -1,0 +1,12 @@
+CC = x86_64-w64-mingw32-gcc
+CFLAGS = -O2 -Wall -I../LinuxGUI/Ventoy2Disk/Core -D_UNICODE -DUNICODE
+LDFLAGS = -mwindows -lcomctl32 -lole32 -luuid
+
+all: yotnev2disk.exe
+
+yotnev2disk.exe: ../LinuxGUI/Ventoy2Disk/Core/ventoy_ver.c
+	$(CC) $(CFLAGS) -c ../LinuxGUI/Ventoy2Disk/Core/ventoy_ver.c -o ventoy_ver.o
+	@echo "ventoy_ver.o built for Windows GUI; link with Ventoy2Disk sources."
+
+clean:
+	rm -f *.o yotnev2disk.exe
